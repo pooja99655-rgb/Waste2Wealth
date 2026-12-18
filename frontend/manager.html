@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Waste Manager Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">♻️ Waste2Wealth</div>
+  <div class="nav-links">
+    <a href="home.html" class="nav-link">🏠 Home</a>
+    <a href="manager.html#upload" class="nav-link" data-section="upload">📤 Upload</a>
+    <a href="manager.html#history" class="nav-link" data-section="history">💰 History</a>
+    <a href="manager.html#waste" class="nav-link" data-section="waste">📋 Listings</a>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION: UPLOAD WASTE -->
+  <div class="card section" id="section-upload">
+    <h2>📤 Upload Waste</h2>
+    <form id="uploadForm" onsubmit="handleUpload(event)">
+      <input type="text" id="location" placeholder="Location (Auto-filled from GPS)" readonly required>
+      <button type="button" class="btn btn-location" onclick="getLiveLocation()" id="locBtn">
+        📍 Get My Live Location
+      </button>
+      <div id="locationDisplay" class="location-display">
+        No location captured yet. Click button above.
+      </div>
+      <select id="wasteType" required>
+        <option value="">Select Waste Type</option>
+        <option>Plastic</option>
+        <option>Metal</option>
+        <option>E-Waste</option>
+        <option>Organic</option>
+        <option>Paper</option>
+        <option>Glass</option>
+      </select>
+      <input type="number" id="weight" placeholder="Weight (kg)" required>
+      <input type="number" id="price" placeholder="Price (₹)" required>
+      <label class="file-label">📷 Upload Waste Image:</label>
+      <input type="file" id="imageFile" accept="image/*" required>
+      <button type="submit" class="btn">Upload Waste</button>
+    </form>
+  </div>
+
+  <!-- SECTION: MY WASTE LISTINGS -->
+  <div class="card section hidden" id="section-waste">
+    <h2>📋 My Waste Listings</h2>
+    <div id="myWasteList" class="waste-grid"></div>
+  </div>
+
+  <!-- SECTION: TRANSACTION HISTORY -->
+  <div class="card section hidden" id="section-history">
+    <h2>💰 Transaction History</h2>
+    <p class="section-subtitle">All items you have sold to industries</p>
+
+    <div class="filter-bar">
+      <input type="date" id="fromDate" placeholder="Start Date">
+      <span class="date-separator">to</span>
+      <input type="date" id="toDate" placeholder="End Date">
+      <button class="filter-btn filter-btn-primary" onclick="loadTransactions()">Filter</button>
+      <button class="filter-btn filter-btn-secondary" onclick="setToday()">Today</button>
+      <button class="filter-btn filter-btn-secondary" onclick="setThisMonth()">This Month</button>
+      <button class="filter-btn filter-btn-secondary" onclick="loadTransactions(true)">All Time</button>
+    </div>
+
+    <div id="totalDisplay" class="total-display"></div>
+    <div id="transactionList" class="transaction-list"></div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  checkAuth('WasteManager');
+  loadMyWaste();
+  loadTransactions(true);
+  initHashNavigation('WasteManager');
+</script>
+</body>
+</html>

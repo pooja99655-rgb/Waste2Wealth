@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industry - Home</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+  <div class="logo">♻️ Waste2Wealth</div>
+  <div class="nav-links">
+    <a href="home-industry.html" class="nav-link active">🏠 Home</a>
+    <a href="industry.html#browse" class="nav-link">🔍 Browse</a>
+    <a href="industry.html#purchase" class="nav-link">🛒 History</a>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card">
+    <h2>🏭 Company Profile</h2>
+    <div class="profile-info">
+      <p><b>Company:</b> <span id="profileName">-</span></p>
+      <p><b>Email:</b> <span id="profileEmail">-</span></p>
+      <p><b>Contact:</b> <span id="profileContact">-</span></p>
+      <p><b>Role:</b> <span id="profileRole">-</span></p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">🛒</div>
+      <div class="stat-value" id="totalPurchases">0</div>
+      <div class="stat-label">Total Purchases</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">💰</div>
+      <div class="stat-value" id="totalSpent">₹0</div>
+      <div class="stat-label">Total Spent</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>⚡ Quick Actions</h2>
+    <div class="action-grid">
+      <a href="industry.html#browse" class="action-btn">
+        <span>🔍</span>
+        <span>Browse Waste</span>
+      </a>
+      <a href="industry.html#purchase" class="action-btn">
+        <span>🛒</span>
+        <span>Purchase History</span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+  checkAuth('Industry');
+  loadIndustryStats();
+</script>
+</body>
+</html>
